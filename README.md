@@ -26,6 +26,18 @@ npm run dev       # devvit playtest: opens a test subreddit with live reload
 In your test subreddit, open the subreddit's `...` menu and choose
 **Create Community Tree post** (installing the app also creates one automatically).
 
+## Tests
+
+```bash
+npm run test:unit   # Vitest: watering, streaks and the midnight UTC reset
+npm run test:types  # TypeScript
+npm run lint
+```
+
+Unit tests live next to the code (`*.test.ts`) and run against an in-memory Redis
+(`src/server/test/fakeRedis.ts`), so they need no Reddit account. CI runs all of them on every
+push and pull request.
+
 ## Where things live
 
 | File | What it does |
