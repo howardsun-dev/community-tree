@@ -10,6 +10,8 @@ the tree grows from a seed into a blossoming tree.
 - Each habit can water the tree once per day (resets at midnight UTC).
 - The community has a daily goal of 20 waterings.
 - Your first watering each day keeps your 🔥 streak going. The longest streaks show on the leaderboard.
+- If the community missed yesterday's goal, the tree 🥀 wilts (faded, droopy leaves) until today's goal is reached.
+- Leaf colors follow the season by month (UTC): 🌸 spring, ☀️ summer, 🍂 autumn, ❄️ winter with snow.
 - Tree stages: Seed (0) → Sprout (10) → Sapling (30) → Young tree (75) → Big tree (150) → Blossoming tree (300).
   You can change these numbers in `src/shared/api.ts`.
 
@@ -31,6 +33,7 @@ In your test subreddit, open the subreddit's `...` menu and choose
 | File | What it does |
 | --- | --- |
 | `src/shared/api.ts` | Default habits, tree stages, daily goal, shared types |
+| `src/shared/season.ts` | Seasons, leaf palettes and the wilting rule |
 | `src/server/core/garden.ts` | Game logic: watering, streaks, custom habits (Redis) |
 | `src/server/routes/api.ts` | API endpoints the game calls |
 | `src/client/Tree.tsx` | The tree, drawn with SVG shapes |

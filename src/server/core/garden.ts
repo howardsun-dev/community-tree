@@ -7,6 +7,7 @@ import {
   TREE_STAGES,
   type GameState,
 } from '../../shared/api';
+import { isWilting } from '../../shared/season';
 
 // ---- Redis keys ---------------------------------------------------------
 // One tree per subreddit install (Devvit Redis is already scoped to the install).
@@ -61,9 +62,10 @@ const currentStreak = (profile: Record<string, string>) => {
 // ---- Public functions used by the API routes --------------------------------
 export const getState = async (user: string): Promise<GameState> => {
   const today = todayUTC();
-  const [total, todayCount, watered, profile, custom, top] = await Promise.all([
+  const [total, todayCount, yesterdayCount, watered, profile, custom, top] = await Promise.all([
     redis.get(TOTAL_WATER),
     redis.get(dayWater(today)),
+    redis.get(dayWater(yesterdayUTC())),
     redis.hKeys(userWatered(user, today)),
     redis.hGetAll(userProfile(user)),
     getCustomHabits(user),
@@ -71,12 +73,16 @@ export const getState = async (user: string): Promise<GameState> => {
   ]);
 
   const totalWater = Number(total ?? 0);
+  const todayWater = Number(todayCount ?? 0);
+  const yesterdayWater = Number(yesterdayCount ?? 0);
   return {
     username: user,
     today,
     totalWater,
-    todayWater: Number(todayCount ?? 0),
+    todayWater,
+    yesterdayWater,
     dailyGoal: DAILY_GOAL,
+    wilting: isWilting({ yesterdayWater, todayWater, totalWater, dailyGoal: DAILY_GOAL }),
     stageIndex: stageFor(totalWater),
     customHabits: custom,
     wateredToday: watered,
