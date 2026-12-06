@@ -29,7 +29,9 @@ export type GameState = {
   today: string; // YYYY-MM-DD (UTC)
   totalWater: number;
   todayWater: number;
+  yesterdayWater: number;
   dailyGoal: number;
+  wilting: boolean; // yesterday's goal was missed and today's isn't met yet
   stageIndex: number;
   customHabits: string[];
   wateredToday: string[]; // habits this player already did today
