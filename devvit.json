@@ -45,5 +45,8 @@
   "scripts": {
     "dev": "vite build --watch",
     "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "community_tree_dev"
   }
 }
