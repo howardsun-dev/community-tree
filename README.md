@@ -26,6 +26,13 @@ npm run dev       # devvit playtest: opens a test subreddit with live reload
 In your test subreddit, open the subreddit's `...` menu and choose
 **Create Community Tree post** (installing the app also creates one automatically).
 
+### Daily posts
+
+A scheduled task (`daily-tree-post` in `devvit.json`) creates a fresh tree post every day
+at 00:00 UTC, right after the daily reset. It records each day's post in Redis, so the
+install trigger and the scheduler never create two automatic posts for the same day.
+Moderators can still create extra posts from the subreddit menu.
+
 ## Where things live
 
 | File | What it does |
@@ -33,6 +40,8 @@ In your test subreddit, open the subreddit's `...` menu and choose
 | `src/shared/api.ts` | Default habits, tree stages, daily goal, shared types |
 | `src/server/core/garden.ts` | Game logic: watering, streaks, custom habits (Redis) |
 | `src/server/routes/api.ts` | API endpoints the game calls |
+| `src/server/core/post.ts` | Creates tree posts, including the once-a-day automatic post |
+| `src/server/routes/scheduler.ts` | Daily post task called by the Devvit scheduler |
 | `src/client/Tree.tsx` | The tree, drawn with SVG shapes |
 | `src/client/game.tsx` | The full game screen |
 | `src/client/splash.tsx` | The preview card shown in the feed |

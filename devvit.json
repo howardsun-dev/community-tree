@@ -31,6 +31,14 @@
   "forms": {
     "exampleForm": "/internal/form/example-submit"
   },
+  "scheduler": {
+    "tasks": {
+      "daily-tree-post": {
+        "endpoint": "/internal/scheduler/daily-post",
+        "cron": "0 0 * * *"
+      }
+    }
+  },
   "triggers": {
     "onAppInstall": "/internal/triggers/on-app-install"
   },
