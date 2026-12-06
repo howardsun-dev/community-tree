@@ -35,6 +35,18 @@ at 00:00 UTC, right after the daily reset. It records each day's post in Redis, 
 install trigger and the scheduler never create two automatic posts for the same day.
 Moderators can still create extra posts from the subreddit menu.
 
+## Tests
+
+```bash
+npm run test:unit   # Vitest: watering, streaks and the midnight UTC reset
+npm run test:types  # TypeScript
+npm run lint
+```
+
+Unit tests live next to the code (`*.test.ts`) and run against an in-memory Redis
+(`src/server/test/fakeRedis.ts`), so they need no Reddit account. CI runs all of them on every
+push and pull request.
+
 ## Where things live
 
 | File | What it does |
