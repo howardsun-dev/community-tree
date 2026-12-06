@@ -3,6 +3,7 @@ import './index.css';
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { DEFAULT_HABITS, MAX_CUSTOM_HABITS, MAX_HABIT_LENGTH, TREE_STAGES } from '../shared/api';
+import { SEASON_LABEL, seasonFor } from '../shared/season';
 import { Tree } from './Tree';
 import { useGarden } from './hooks/useGarden';
 
@@ -30,6 +31,7 @@ export const App = () => {
   const stage = TREE_STAGES[state.stageIndex]!;
   const next = TREE_STAGES[state.stageIndex + 1];
   const progress = next ? (state.totalWater - stage.water) / (next.water - stage.water) : 1;
+  const season = seasonFor(state.today);
   const goalPct = Math.min(100, Math.round((state.todayWater / state.dailyGoal) * 100));
 
   const onWater = async (habit: string) => {
@@ -56,12 +58,26 @@ export const App = () => {
           </p>
         </header>
 
-        <Tree stage={state.stageIndex} progress={progress} splashing={splashing} />
+        <Tree
+          stage={state.stageIndex}
+          progress={progress}
+          splashing={splashing}
+          season={season}
+          wilting={state.wilting}
+        />
+
+        {state.wilting && (
+          <p className="w-full rounded-xl bg-amber-100 px-3 py-2 text-center text-sm text-amber-900 dark:bg-amber-900/60 dark:text-amber-100">
+            🥀 The tree is wilting: yesterday's goal was missed ({state.yesterdayWater}/{state.dailyGoal}).
+            Reach today's goal to perk it back up!
+          </p>
+        )}
 
         <div className="w-full text-center">
           <p className="font-semibold">
             {stage.name} · {state.totalWater} 💧 total
           </p>
+          <p className="text-xs text-gray-600 dark:text-gray-400">{SEASON_LABEL[season]}</p>
           {next && (
             <p className="text-xs text-gray-600 dark:text-gray-400">
               {next.water - state.totalWater} more to become a {next.name.toLowerCase()}
