@@ -26,11 +26,11 @@ Requires Node 24+ (see `.nvmrc`) and a Reddit account.
 ```bash
 npm install
 npm run login     # devvit login
-npm run dev       # devvit playtest in r/community_tree_dev, with live reload
+npm run dev       # devvit playtest in r/community_tree_hs_dev, with live reload
 ```
 
 The playtest subreddit is set by `dev.subreddit` in `devvit.json` (currently
-`community_tree_dev`). Change it there to test in a different subreddit you moderate.
+`community_tree_hs_dev`). Change it there to test in a different subreddit you moderate.
 
 In the test subreddit, open the subreddit's `...` menu and choose
 **Create Community Tree post** (installing the app also creates one automatically).

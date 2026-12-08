@@ -47,6 +47,6 @@
     "build": "vite build"
   },
   "dev": {
-    "subreddit": "community_tree_dev"
+    "subreddit": "community_tree_hs_dev"
   }
 }
